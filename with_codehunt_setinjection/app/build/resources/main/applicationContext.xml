@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:util="http://www.springframework.org/schema/util"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans
+           https://www.springframework.org/schema/beans/spring-beans.xsd
+           http://www.springframework.org/schema/util
+           https://www.springframework.org/schema/util/spring-util.xsd">
+
+  <bean id="employee" class="org.example.Employee">
+<!--      it is same as list injection   in list injection we used list tag here we use set tag-->
+<!--      it setter injectio     Note: bydefault is used LinkedHashSet-->
+      <property name="defaultemployee" ref="set">
+<!--          <set>-->
+<!--              <value>java1</value>-->
+<!--              <value>java2</value>-->
+<!--              <value>java3</value>-->
+<!--              <value>java4</value>-->
+<!--              <value>java5</value>-->
+<!--          </set>-->
+<!--          if we have to used constructor injection we have to use constructor-arg tag instead of property tag -->
+      </property>
+
+
+  </bean>
+    <!--      if we have to used different set then we have teo type one is standalone and separatebean tag-->
+
+    <!--      STANDALONE-->
+
+    <util:set id="set" set-class="java.util.HashSet">
+        <value>java1</value>
+        <value>java2</value>
+        <value>java3</value>
+        <value>java4</value>
+        <value>java5</value>
+    </util:set>
+
+
+</beans>
